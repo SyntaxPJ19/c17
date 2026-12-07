@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C17 – REPORT ON APPOINTMENT ISSUED</title>
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+    <!-- Application Top Bar -->
+    <header class="app-header">
+        <div class="brand-section">
+            <div class="brand-seal">C17</div>
+            <div>
+                <div class="brand-title">
+                    C17 – REPORT ON APPOINTMENT ISSUED
+                    <span class="brand-tag">DEPED HRMO</span>
+                </div>
+                <div class="brand-subtitle">Personnel Selection &amp; Appointment Monitoring Registry</div>
+            </div>
+        </div>
+
+        <div class="header-status">
+            <div class="net-indicator" id="net-status-pill" title="Checking network status...">
+                <span class="status-dot offline" id="net-status-dot"></span>
+                <span id="net-status-text">Connecting...</span>
+            </div>
+
+            <div class="user-badge" id="header-user-badge">
+                <span style="font-size:12px;">👤</span>
+                <span id="current-user-name" style="font-weight:600;">HRMO User</span>
+                <span class="user-role-tag" id="current-user-role">Encoder</span>
+            </div>
+
+            <button class="btn btn-outline btn-sm" id="btn-logout" title="Sign out of the system" style="background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.3); color:#fff;">
+                Sign Out
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="app-nav">
+        <ul class="nav-links">
+            <li class="nav-item active" data-tab="dashboard">📊 Dashboard</li>
+            <li class="nav-item" data-tab="records">📋 C17 Records</li>
+            <li class="nav-item" data-tab="payroll">💼 For Payroll</li>
+            <li class="nav-item" data-tab="rpsu">🏛️ RPSU Integration</li>
+            <li class="nav-item" data-tab="ius">🏫 For IUs Payroll</li>
+            <li class="nav-item" data-tab="reports">🖨️ Official Reports</li>
+            <li class="nav-item" data-tab="audit">🔍 Audit Log</li>
+            <li class="nav-item" data-tab="users" style="display:none;">👥 User Management</li>
+            <li class="nav-item" data-tab="settings">⚙️ Settings &amp; LAN</li>
+        </ul>
+
+        <div class="nav-tools">
+            <button class="btn btn-gold" id="btn-add-record">
+                + New C17 Record
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="app-body">
+
+        <!-- TAB 1: REPORT & MONITORING DASHBOARD -->
+        <section class="tab-pane active" id="tab-dashboard">
+
+            <!-- 1. Horizontal Single Filter Row -->
+            <div class="dash-filter-bar">
+                <div style="font-size:11px; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+                    <span>⚙️ C17 Comprehensive Report Filters</span>
+                    <button class="btn btn-gold btn-sm" onclick="DashboardModule.printDashboardReport()" style="padding:3px 10px; font-size:11px;">🖨️ Print Report</button>
+                </div>
+                <div class="dash-filters-grid">
+                    <div class="filter-col">
+                        <label for="dash-filter-school">School / Office Assignment</label>
+                        <select id="dash-filter-school" class="form-control school-select-input">
+                            <option value="all">All Schools / Offices</option>
+                        </select>
+                    </div>
+                    <div class="filter-col">
+                        <label for="dash-filter-nature">Nature of Appointment</label>
+                        <select id="dash-filter-nature" class="form-control nature-select-input">
+                            <option value="all">All Natures</option>
+                        </select>
+                    </div>
+                    <div class="filter-col">
+                        <label for="dash-filter-status">Appointment Status</label>
+                        <select id="dash-filter-status" class="form-control status-select-input">
+                            <option value="all">All Statuses</option>
+                        </select>
+                    </div>
+                    <div class="filter-col">
+                        <label for="dash-filter-position">Position</label>
+                        <select id="dash-filter-position" class="form-control position-select-input">
+                            <option value="all">All Positions</option>
+                        </select>
+                    </div>
+                    <div class="filter-col">
+                        <label for="dash-filter-category">Position Category</label>
+                        <select id="dash-filter-category" class="form-control">
+                            <option value="all">All Categories</option>
+                            <option value="Teaching">Teaching</option>
+                            <option value="Related-Teaching">Related-Teaching</option>
+                            <option value="Non-Teaching">Non-Teaching</option>
+                        </select>
+                    </div>
+                    <div class="filter-col">
+                        <label for="dash-filter-sex">Sex at Birth</label>
+                        <select id="dash-filter-sex" class="form-control">
+                            <option value="all">All Sexes</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="filter-col">
+                        <label for="dash-filter-month">Month</label>
+                        <select id="dash-filter-month" class="form-control">
+                            <option value="all">All Months</option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                    <div class="filter-col">
+                        <label for="dash-filter-year">Year</label>
+                        <select id="dash-filter-year" class="form-control">
+                            <option value="all">All Years</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-primary" id="dash-btn-apply-filters">Apply Filters</button>
+                        <button class="btn btn-outline" id="dash-btn-clear-filters">Clear Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="dash-report-loading" style="display:none; text-align:center; padding:8px; background:#fff; border:1px solid #e2e8f0; border-radius:6px; margin-bottom:8px; font-weight:600; color:var(--primary); font-size:11px;">
+                Recalculating report summaries from central database...
+            </div>
+
+            <!-- 2. One-Window Dynamic Summary Section -->
+            <div class="dash-summary-container">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <h3 style="font-size:11px; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.5px; margin:0; display:flex; align-items:center; gap:6px;">
+                        <span>📊 SUMMARY OVERVIEW</span>
+                    </h3>
+                    <div id="dash-active-filters-summary" style="font-size:11px; color:var(--text-muted); font-weight:600;">
+                        Showing all records
+                    </div>
+                </div>
+
+                <!-- Tier 1: Full-width TOTAL APPOINTMENTS Card with Uploaded Pastel Background (#EAC4D5) -->
+                <div class="dash-total-pastel-card">
+                    <div class="dash-total-pastel-title">TOTAL APPOINTMENTS</div>
+                    <div class="dash-total-pastel-number" id="dash-total-appointments-count">0</div>
+                    <div class="dash-total-pastel-sub" id="dash-total-appointments-sub">Total C17 registry records matching active filters</div>
+                </div>
+
+                <!-- Tier 2 (3 Columns): Status Breakdown | Nature 3D Pie Chart | Position Category Breakdown -->
+                <div class="dash-tier-2">
+                    <!-- Column 1: Appointment Status Breakdown Table -->
+                    <div class="card dash-subcard">
+                        <div class="card-header dash-subcard-header">
+                            <div class="card-title">🏷️ Appointment Status</div>
+                        </div>
+                        <div class="card-body dash-subcard-body">
+                            <table class="report-summary-table">
+                                <thead>
+                                    <tr>
+                                        <th>Appointment Status</th>
+                                        <th class="col-num" style="width:70px;">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dash-status-breakdown-tbody">
+                                    <tr><td colspan="2" style="text-align:center; padding:10px; color:var(--text-muted);">Loading status...</td></tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td>TOTAL APPOINTMENTS</td>
+                                        <td class="col-num" id="dash-status-breakdown-foot-total">0</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Nature of Appointment Breakdown (3D Pie Chart) -->
+                    <div class="card dash-subcard">
+                        <div class="card-header dash-subcard-header">
+                            <div class="card-title">🥧 Nature of Appointment</div>
+                        </div>
+                        <div class="card-body dash-subcard-body dash-pie-body">
+                            <div style="position:relative; width:100%; display:flex; justify-content:center; align-items:center; min-height:120px;">
+                                <canvas id="nature-3d-pie-canvas" width="300" height="120" style="max-width:100%; height:auto; display:block; cursor:pointer;"></canvas>
+                                <div id="nature-pie-tooltip" style="position:absolute; display:none; background:rgba(15,23,42,0.94); color:#fff; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:600; pointer-events:none; z-index:10; box-shadow:0 3px 8px rgba(0,0,0,0.25); white-space:nowrap;"></div>
+                            </div>
+                            <div id="nature-pie-legend" class="dash-nature-legend">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Position Category Breakdown Table -->
+                    <div class="card dash-subcard">
+                        <div class="card-header dash-subcard-header">
+                            <div class="card-title">🎓 Position Category</div>
+                        </div>
+                        <div class="card-body dash-subcard-body">
+                            <table class="report-summary-table">
+                                <thead>
+                                    <tr>
+                                        <th>Position Category</th>
+                                        <th class="col-num" style="width:70px;">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dash-category-breakdown-tbody">
+                                    <tr><td colspan="2" style="text-align:center; padding:10px; color:var(--text-muted);">Loading category...</td></tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td>TOTAL APPOINTMENTS</td>
+                                        <td class="col-num" id="dash-category-breakdown-foot-total">0</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 3 (2 Columns): Sex at Birth Breakdown & Chart | Position Category Distribution Graph -->
+                <div class="dash-tier-3">
+                    <!-- Column 1: Sex at Birth Breakdown (Donut Chart + Stats) -->
+                    <div class="card dash-subcard">
+                        <div class="card-header dash-subcard-header">
+                            <div class="card-title">👥 Sex at Birth Breakdown</div>
+                        </div>
+                        <div class="card-body dash-subcard-body dash-sex-body">
+                            <div class="dash-sex-chart-wrapper">
+                                <canvas id="sex-donut-canvas" width="110" height="110" style="display:block;"></canvas>
+                            </div>
+                            <div class="dash-sex-stats-wrapper" id="dash-sex-breakdown-stats">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Position Category Distribution Graph -->
+                    <div class="card dash-subcard">
+                        <div class="card-header dash-subcard-header">
+                            <div class="card-title">📊 Position Category Distribution</div>
+                        </div>
+                        <div class="card-body dash-subcard-body" id="dash-category-graph-container" style="padding:8px 14px; display:flex; flex-direction:column; justify-content:center; gap:6px;">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TAB 2: C17 RECORDS -->
+        <section class="tab-pane" id="tab-records">
+            <!-- Search & Filters Card -->
+            <div class="card">
+                <div class="card-body" style="padding:12px 16px;">
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                        <!-- Live Search Input -->
+                        <div style="flex:1; min-width:280px; position:relative;">
+                            <input type="text" id="filter-search" class="form-control" placeholder="🔍 Search Call-Up, Appointee Name, Item No., School, Position..." style="padding-left:12px;">
+                        </div>
+
+                        <!-- Action Toolbar -->
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <button class="btn btn-gold" onclick="RecordFormModule.openAdd()">+ New C17 Record</button>
+                            <button class="btn btn-outline" id="btn-export-csv" title="Export records to CSV">Export CSV</button>
+                            <button class="btn btn-outline" id="btn-export-json" title="Export records to JSON">Export JSON</button>
+                            <button class="btn btn-outline" id="btn-print-records" title="Send filtered records to printable report">🖨️ Print Filtered</button>
+                            <button class="btn btn-outline" id="btn-refresh-records" title="Refresh records from central server">🔄 Refresh</button>
+                        </div>
+                    </div>
+
+                    <!-- Multi-Field Filters Row -->
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                        <div style="min-width:140px;">
+                            <select id="filter-period" class="form-control">
+                                <option value="all">Period: All Records</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                                <option value="custom">Custom Date Range...</option>
+                            </select>
+                        </div>
+
+                        <div id="filter-custom-date-group" style="display:none; gap:6px; align-items:center;">
+                            <input type="date" id="filter-date-from" class="form-control" style="width:130px;" title="Date From">
+                            <span style="color:var(--text-muted); font-size:11px;">to</span>
+                            <input type="date" id="filter-date-to" class="form-control" style="width:130px;" title="Date To">
+                        </div>
+
+                        <div style="min-width:180px;">
+                            <select id="filter-nature" class="form-control nature-select-input">
+                                <option value="all">All Natures of Appointment</option>
+                            </select>
+                        </div>
+
+                        <div style="min-width:160px;">
+                            <select id="filter-status" class="form-control status-select-input">
+                                <option value="all">All Appointment Statuses</option>
+                            </select>
+                        </div>
+
+                        <div style="min-width:180px;">
+                            <select id="filter-school" class="form-control">
+                                <option value="all">All Schools / Offices</option>
+                            </select>
+                        </div>
+
+                        <div style="min-width:160px;">
+                            <select id="filter-position" class="form-control">
+                                <option value="all">All Positions</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-outline btn-sm" id="btn-reset-filters" title="Reset all search filters">
+                            ✕ Reset
+                        </button>
+
+                        <div style="margin-left:auto; font-size:11px; font-weight:600; color:var(--text-muted);" id="records-count-indicator">
+                            Showing 0 records
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Payroll Commitment Summary Cards -->
+            <div class="records-payroll-summary-grid">
+                <!-- 1. Total Records Found -->
+                <div class="records-payroll-card" id="card-records-summary-total" style="border-left:4px solid #0284c7; background:#fff;">
+                    <div>
+                        <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Total Records Found</div>
+                        <div style="font-size:24px; font-weight:800; color:#0369a1; margin-top:2px; line-height:1.1;" id="records-summary-total-count">0</div>
+                        <div style="font-size:11px; color:#64748b; margin-top:3px;" id="records-summary-total-sub">Appointments matching active filters</div>
+                    </div>
+                    <div style="font-size:28px; opacity:0.85;">📋</div>
+                </div>
+
+                <!-- 2. Total Records Committed to Payroll -->
+                <div class="records-payroll-card" id="card-records-summary-committed" style="border-left:4px solid #10b981; background:#f0fdf4;">
+                    <div>
+                        <div style="font-size:11px; font-weight:700; color:#166534; text-transform:uppercase; letter-spacing:0.5px;">Committed to Payroll</div>
+                        <div style="font-size:24px; font-weight:800; color:#15803d; margin-top:2px; line-height:1.1;" id="records-summary-committed-count">0</div>
+                        <div style="font-size:11px; color:#166534; margin-top:3px;" id="records-summary-committed-sub">Enrolled for regular payroll</div>
+                    </div>
+                    <div style="font-size:28px; opacity:0.85;">💼</div>
+                </div>
+
+                <!-- 3. Total Records Committed to IUs -->
+                <div class="records-payroll-card" id="card-records-summary-ius" style="border-left:4px solid #0284c7; background:#f0f9ff; border:1px solid #bae6fd;">
+                    <div>
+                        <div style="font-size:11px; font-weight:700; color:#0369a1; text-transform:uppercase; letter-spacing:0.5px;">Committed to IUs</div>
+                        <div style="font-size:24px; font-weight:800; color:#0284c7; margin-top:2px; line-height:1.1;" id="records-summary-ius-count">0</div>
+                        <div style="font-size:11px; color:#0369a1; margin-top:3px;" id="records-summary-ius-sub">Monitored under For IUs Payroll</div>
+                    </div>
+                    <div style="font-size:28px; opacity:0.85;">🏫</div>
+                </div>
+
+                <!-- 4. Total Records Not Yet Committed to Payroll -->
+                <div class="records-payroll-card" id="card-records-summary-pending" style="border-left:4px solid #ef4444; background:#fef2f2; border:1px solid #fca5a5;">
+                    <div>
+                        <div style="font-size:11px; font-weight:700; color:#991b1b; text-transform:uppercase; letter-spacing:0.5px;" id="records-summary-pending-label">Not Yet Committed</div>
+                        <div style="font-size:24px; font-weight:800; color:#dc2626; margin-top:2px; line-height:1.1;" id="records-summary-pending-count">0</div>
+                        <div style="font-size:11px; color:#991b1b; margin-top:3px; font-weight:600;" id="records-summary-pending-sub">⚠️ Action required: Commit appointee</div>
+                    </div>
+                    <div style="font-size:28px; opacity:0.85;" id="records-summary-pending-icon">⚠️</div>
+                </div>
+            </div>
+
+            <!-- Records Data Table -->
+            <div class="card">
+                <div class="card-header" style="padding:10px 16px; background:#f8fafc; border-bottom:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+                    <div class="card-title" style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--primary); margin:0;">
+                        📋 Roster of Appointments Issued
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="c17-records-table">
+                        <thead>
+                            <tr>
+                                <th>Call-Up No.</th>
+                                <th>Proposed Appointee</th>
+                                <th>Unique Item No.</th>
+                                <th>School / Office</th>
+                                <th>Nature of Appointment</th>
+                                <th>Status</th>
+                                <th>Position</th>
+                                <th>Effectivity Date</th>
+                                <th style="text-align:right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-table-body">
+                            <tr><td colspan="9" style="text-align:center; padding:30px; color:var(--text-muted);">Loading C17 appointments...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: FOR PAYROLL -->
+        <section class="tab-pane" id="tab-payroll">
+            <!-- Payroll Period Filter Card -->
+            <div class="card" style="margin-bottom:14px;">
+                <div class="card-body" style="padding:14px 18px;">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; border-bottom:1px solid #f1f5f9; padding-bottom:10px;">
+                        <div>
+                            <div style="font-size:16px; font-weight:800; color:var(--primary); display:flex; align-items:center; gap:8px;">
+                                <span>💼 For Payroll Processing &amp; Requirements Checklist</span>
+                            </div>
+                            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+                                Appointees committed from C17 records, categorized by effectivity cutoff period.
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span id="payroll-period-display-label" class="badge" style="background:#e0f2fe; color:#0369a1; font-size:12px; font-weight:700; padding:6px 12px; border:1px solid #bae6fd;">
+                                Payroll Period: Loading...
+                            </span>
+                            <button class="btn btn-outline btn-sm" onclick="PayrollModule.load()" title="Reload payroll records">🔄 Refresh</button>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Filter Row -->
+                    <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
+                        <div style="flex:1; min-width:140px;">
+                            <label for="payroll-filter-year" style="font-size:11px; font-weight:700; color:#475569; display:block; margin-bottom:4px; text-transform:uppercase;">Year</label>
+                            <select id="payroll-filter-year" class="form-control" style="font-weight:600;">
+                                <!-- Dynamic options -->
+                            </select>
+                        </div>
+
+                        <div style="flex:1.5; min-width:160px;">
+                            <label for="payroll-filter-month" style="font-size:11px; font-weight:700; color:#475569; display:block; margin-bottom:4px; text-transform:uppercase;">Month</label>
+                            <select id="payroll-filter-month" class="form-control" style="font-weight:600;">
+                                <!-- Dynamic options -->
+                            </select>
+                        </div>
+
+                        <div style="flex:2; min-width:200px;">
+                            <label for="payroll-filter-duration" style="font-size:11px; font-weight:700; color:#475569; display:block; margin-bottom:4px; text-transform:uppercase;">Duration / Cutoff Period</label>
+                            <select id="payroll-filter-duration" class="form-control" style="font-weight:600;">
+                                <option value="1st Half">1st Half (1st–15th of the Month)</option>
+                                <option value="2nd Half">2nd Half (16th–End of the Month)</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-left:auto; display:flex; gap:8px;">
+                            <button class="btn btn-primary" onclick="PayrollModule.load()" style="font-weight:600; padding:6px 16px;">
+                                Apply Cutoff Filter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Payroll Summary Cards (Four Dynamic Metrics) -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:16px;">
+                <!-- Card 1: Total Appointees for the Period -->
+                <div class="card" style="margin:0; border-left:4px solid var(--primary); background:#fff;">
+                    <div class="card-body" style="padding:14px 18px;">
+                        <div style="font-size:11px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">
+                            Total Appointees for the Period
+                        </div>
+                        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-top:6px;">
+                            <div id="payroll-summary-total" style="font-size:32px; font-weight:900; color:var(--primary); line-height:1;">
+                                0
+                            </div>
+                            <div style="font-size:12px; font-weight:600; color:#64748b;">
+                                Appointees Monitored
+                            </div>
+                        </div>
+                        <div style="font-size:11px; color:#94a3b8; margin-top:6px;">
+                            Active in this cutoff period
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Appointees with Complete Requirements -->
+                <div class="card" style="margin:0; border-left:4px solid #16a34a; background:#fff;">
+                    <div class="card-body" style="padding:14px 18px;">
+                        <div style="font-size:11px; font-weight:800; color:#15803d; text-transform:uppercase; letter-spacing:0.5px;">
+                            Complete Requirements
+                        </div>
+                        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-top:6px;">
+                            <div id="payroll-summary-complete" style="font-size:32px; font-weight:900; color:#16a34a; line-height:1;">
+                                0
+                            </div>
+                            <div style="font-size:12px; font-weight:600; color:#15803d;">
+                                10 / 10 Checked
+                            </div>
+                        </div>
+                        <div style="font-size:11px; margin-top:6px; color:#16a34a;">
+                            All required documents submitted
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Percentage of Submission -->
+                <div class="card" style="margin:0; border-left:4px solid #0284c7; background:#fff;">
+                    <div class="card-body" style="padding:14px 18px;">
+                        <div style="font-size:11px; font-weight:800; color:#0369a1; text-transform:uppercase; letter-spacing:0.5px;">
+                            Percentage of Submission
+                        </div>
+                        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-top:6px;">
+                            <div id="payroll-summary-percentage" style="font-size:32px; font-weight:900; color:#0284c7; line-height:1;">
+                                0%
+                            </div>
+                            <div style="font-size:11px; color:#64748b;">
+                                (Complete ÷ Total) × 100%
+                            </div>
+                        </div>
+                        <!-- Dynamic Progress Bar -->
+                        <div style="background:#e2e8f0; border-radius:999px; height:8px; overflow:hidden; margin-top:8px;">
+                            <div id="payroll-summary-progress-bar" style="background:#0284c7; width:0%; height:100%; transition:width 0.3s ease;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Percentage of Salary Released -->
+                <div class="card" style="margin:0; border-left:4px solid #059669; background:#fff;">
+                    <div class="card-body" style="padding:14px 18px;">
+                        <div style="font-size:11px; font-weight:800; color:#047857; text-transform:uppercase; letter-spacing:0.5px;">
+                            Percentage of Salary Released
+                        </div>
+                        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-top:6px;">
+                            <div id="payroll-summary-salary-percentage" style="font-size:32px; font-weight:900; color:#059669; line-height:1;">
+                                0%
+                            </div>
+                            <div id="payroll-summary-salary-count" style="font-size:11px; font-weight:600; color:#64748b;">
+                                0 Released
+                            </div>
+                        </div>
+                        <!-- Dynamic Salary Released Progress Bar -->
+                        <div style="background:#e2e8f0; border-radius:999px; height:8px; overflow:hidden; margin-top:8px;">
+                            <div id="payroll-summary-salary-progress-bar" style="background:#059669; width:0%; height:100%; transition:width 0.3s ease;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payroll Roster & Requirements Checklist Table Card -->
+            <div class="card">
+                <div class="card-header" style="padding:12px 18px;">
+                    <div class="card-title">
+                        <span>📋 Roster of Appointees &amp; 10 Requirements Checklist</span>
+                    </div>
+                    <div style="font-size:12px; color:#64748b;">
+                        Checking all 10 items automatically marks status as <strong style="color:#16a34a;">Complete</strong>. Unchecked items allow custom remarks.
+                    </div>
+                </div>
+                <div class="table-container" style="overflow-x:auto;">
+                    <table class="data-table" id="payroll-roster-table" style="width:100%; min-width:1100px;">
+                        <thead>
+                            <tr style="background:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                                <th style="width:220px;">Appointee Name<br><span style="font-size:10px; font-weight:normal; color:#64748b;">(Last Name, First Name, M.I.)</span></th>
+                                <th style="width:200px;">Position &amp; Station</th>
+                                <th style="width:170px;">Effectivity &amp; Period</th>
+                                <th style="min-width:340px;">Payroll Requirements Checklist (10 Items)</th>
+                                <th style="width:220px;">Status &amp; Remarks</th>
+                                <th style="width:110px; text-align:right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payroll-roster-body">
+                            <tr><td colspan="6" style="text-align:center; padding:40px; color:var(--text-muted);">Loading appointees for selected payroll period...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: RPSU INTEGRATION -->
+        <section class="tab-pane" id="tab-rpsu">
+            <div class="card" style="margin-bottom:14px;">
+                <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <div class="card-title" style="display:flex; align-items:center; gap:8px;">
+                            <span>🏛️ RPSU Integration Registry</span>
+                            <span class="badge" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; font-weight:700;">Regional Payroll Services Unit</span>
+                        </div>
+                        <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+                            Appointees officially integrated into the RPSU regular payroll monitoring roster.
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button class="btn btn-outline btn-sm" id="btn-refresh-rpsu" title="Refresh RPSU roster" style="font-weight:600;">
+                            🔄 Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters for RPSU Integration -->
+                <div class="filter-panel" style="background:#f8fafc; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; padding:12px 16px;">
+                    <div class="filter-grid" style="display:grid; grid-template-columns: 2fr 1fr 1.2fr 1.5fr auto; gap:12px; align-items:flex-end;">
+                        <div class="filter-col">
+                            <label for="rpsu-filter-search" style="font-weight:700; font-size:11px; text-transform:uppercase; color:#475569;">Search Appointee / Station</label>
+                            <input type="text" id="rpsu-filter-search" class="form-control" placeholder="Search by name, call-up, position, school..." style="font-size:12px;">
+                        </div>
+                        <div class="filter-col">
+                            <label for="rpsu-filter-year" style="font-weight:700; font-size:11px; text-transform:uppercase; color:#475569;">Year Integrated</label>
+                            <select id="rpsu-filter-year" class="form-control" style="font-weight:600; font-size:12px;">
+                                <option value="all">All Years</option>
+                            </select>
+                        </div>
+                        <div class="filter-col">
+                            <label for="rpsu-filter-month" style="font-weight:700; font-size:11px; text-transform:uppercase; color:#475569;">Month Integrated</label>
+                            <select id="rpsu-filter-month" class="form-control" style="font-weight:600; font-size:12px;">
+                                <option value="all">All Months</option>
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                        <div class="filter-col">
+                            <label for="rpsu-filter-salary" style="font-weight:700; font-size:11px; text-transform:uppercase; color:#475569;">Status of Salary</label>
+                            <select id="rpsu-filter-salary" class="form-control" style="font-weight:600; font-size:12px;">
+                                <option value="all">All Salary Statuses</option>
+                                <option value="Not yet submitted">Not yet submitted</option>
+                                <option value="Payroll Submitted to SDO">Payroll Submitted to SDO</option>
+                                <option value="Payroll for Signature">Payroll for Signature</option>
+                                <option value="Salary Released">Salary Released</option>
+                            </select>
+                        </div>
+                        <div class="filter-col" style="display:flex; gap:6px;">
+                            <button class="btn btn-outline btn-sm" id="btn-reset-rpsu-filters" style="font-size:11px;" title="Reset filters">
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RPSU Summary Metrics Cards -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px; padding:14px 16px; background:#f1f5f9;">
+                    <div class="card" style="margin:0; padding:12px 14px; border-left:4px solid #0284c7; background:#fff;">
+                        <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Total Integrated in RPSU</div>
+                        <div style="font-size:24px; font-weight:800; color:#0369a1; margin-top:4px;" id="rpsu-stat-total">0</div>
+                        <div style="font-size:11px; color:#64748b; margin-top:2px;">Transferred from For Payroll</div>
+                    </div>
+                    <div class="card" style="margin:0; padding:12px 14px; border-left:4px solid #10b981; background:#fff;">
+                        <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Salary Released</div>
+                        <div style="font-size:24px; font-weight:800; color:#059669; margin-top:4px;" id="rpsu-stat-salary">0</div>
+                        <div style="font-size:11px; color:#64748b; margin-top:2px;">Appointees with released salary</div>
+                    </div>
+                    <div class="card" style="margin:0; padding:12px 14px; border-left:4px solid #8b5cf6; background:#fff;">
+                        <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Complete Requirements</div>
+                        <div style="font-size:24px; font-weight:800; color:#6d28d9; margin-top:4px;" id="rpsu-stat-reqs">0</div>
+                        <div style="font-size:11px; color:#64748b; margin-top:2px;">10/10 compliance verified</div>
+                    </div>
+                    <div class="card" style="margin:0; padding:12px 14px; border-left:4px solid #f59e0b; background:#fff;">
+                        <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Active View Scope</div>
+                        <div style="font-size:14px; font-weight:800; color:#b45309; margin-top:8px;" id="rpsu-stat-scope">All Records</div>
+                        <div style="font-size:11px; color:#64748b; margin-top:2px;" id="rpsu-stat-sub">RPSU Registry Masterlist</div>
+                    </div>
+                </div>
+
+                <!-- RPSU Roster Table -->
+                <div class="table-container" style="overflow-x:auto;">
+                    <table class="data-table" id="rpsu-roster-table" style="width:100%; min-width:1150px;">
+                        <thead>
+                            <tr style="background:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                                <th style="width:200px;">Appointee Name<br><span style="font-size:10px; font-weight:normal; color:#64748b;">(Last Name, First Name, M.I.)</span></th>
+                                <th style="width:180px;">Position</th>
+                                <th style="width:170px;">Place of Assignment</th>
+                                <th style="width:110px;">Effectivity Date</th>
+                                <th style="width:130px;">Integration Period</th>
+                                <th style="width:140px;">Status of Integration</th>
+                                <th style="width:150px;">Status of Salary</th>
+                                <th style="width:110px;">Requirements</th>
+                                <th style="min-width:130px;">Remarks</th>
+                                <th style="width:140px; text-align:center;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rpsu-roster-body">
+                            <tr><td colspan="10" style="text-align:center; padding:40px; color:var(--text-muted);">Loading RPSU integrated appointees...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: FOR IUS PAYROLL -->
+        <section class="tab-pane" id="tab-ius">
+            <div class="card" style="margin-bottom:14px;">
+                <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <div class="card-title" style="display:flex; align-items:center; gap:8px;">
+                            <span>🏫 For IUs Payroll Registry</span>
+                            <span class="badge" style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; font-weight:700;">Independent Units (IUs)</span>
+                        </div>
+                        <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+                            Appointees committed to Independent Units with separate payroll processing and monitoring.
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button class="btn btn-outline btn-sm" id="btn-refresh-ius" title="Refresh IUs roster" style="font-weight:600;">
+                            🔄 Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters for IUs Payroll -->
+                <div class="filter-panel" style="background:#f8fafc; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; padding:12px 16px;">
+                    <div class="filter-grid" style="display:grid; grid-template-columns: 2fr 1.5fr 1fr 1.2fr 1.5fr auto; gap:12px; align-items:flex-end;">
+                        <div class="filter-col">
+                            <label for="ius-filter-search" style="font-weight:700; font-size:11px; text-transform:uppercase; color:#475569;">Search Appointee / Station</label>
+                            <input type="text" id="ius-filter-search" class="form-control" placeholder="Search by name, call-up, position, school..." style="font-size:12px;">
+                        </div>
+                        <div class="filter-col">
+                            <label for="ius-filter-school" style="font-weight:700; font-size:11px; text-transform:uppercase; color:#475569;">Place of Assignment (School / Office)</label>
+                            <select id="ius-filter-school" class="form-control" style="font-weight:600; font-size:12px;">
+                                <option value="all">All Schools / Stations</option>
+                            </select>
+                        </div>
+                        <div class="filter-col">
+                            <label for="ius-filter-year" style="font-weight:700; font-size:11px; text-transform:uppercase; color:#475569;">Year</label>
+                            <select id="ius-filter-year" class="form-control" style="font-weight:600; font-size:12px;">
+                                <option value="all">All Years</option>
+                            </select>
+                        </div>
+                        <div class="filter-col">
+                            <label for="ius-filter-month" style="font-weight:700; font-size:11px; text-transform:uppercase; color:#475569;">Month</label>
+                            <select id="ius-filter-month" class="form-control" style="font-weight:600; font-size:12px;">
+                                <option value="all">All Months</option>
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                        <div class="filter-col">
+                            <label for="ius-filter-salary" style="font-weight:700; font-size:11px; text-transform:uppercase; color:#475569;">Status of Salary</label>
+                            <select id="ius-filter-salary" class="form-control" style="font-weight:600; font-size:12px;">
+                                <option value="all">All Salary Statuses</option>
+                                <option value="Not yet submitted">Not yet submitted</option>
+                                <option value="Payroll Submitted to SDO">Payroll Submitted to SDO</option>
+                                <option value="Payroll for Signature">Payroll for Signature</option>
+                                <option value="Salary Released">Salary Released</option>
+                            </select>
+                        </div>
+                        <div class="filter-col" style="display:flex; gap:6px;">
+                            <button class="btn btn-outline btn-sm" id="btn-reset-ius-filters" style="font-size:11px;" title="Reset filters">
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IUs Summary Metrics Cards -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px; padding:14px 16px; background:#f1f5f9;">
+                    <div class="card" style="margin:0; padding:12px 14px; border-left:4px solid #0284c7; background:#fff;">
+                        <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Total IUs Appointees</div>
+                        <div style="font-size:24px; font-weight:800; color:#0369a1; margin-top:4px;" id="ius-stat-total">0</div>
+                        <div style="font-size:11px; color:#64748b; margin-top:2px;">Committed to Independent Units</div>
+                    </div>
+                    <div class="card" style="margin:0; padding:12px 14px; border-left:4px solid #10b981; background:#fff;">
+                        <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Salary Released</div>
+                        <div style="font-size:24px; font-weight:800; color:#059669; margin-top:4px;" id="ius-stat-salary">0</div>
+                        <div style="font-size:11px; color:#64748b; margin-top:2px;">Appointees with released salary</div>
+                    </div>
+                    <div class="card" style="margin:0; padding:12px 14px; border-left:4px solid #8b5cf6; background:#fff;">
+                        <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Complete Requirements</div>
+                        <div style="font-size:24px; font-weight:800; color:#6d28d9; margin-top:4px;" id="ius-stat-reqs">0</div>
+                        <div style="font-size:11px; color:#64748b; margin-top:2px;">10/10 compliance verified</div>
+                    </div>
+                    <div class="card" style="margin:0; padding:12px 14px; border-left:4px solid #f59e0b; background:#fff;">
+                        <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Active View Scope</div>
+                        <div style="font-size:14px; font-weight:800; color:#b45309; margin-top:8px;" id="ius-stat-scope">All IUs Records</div>
+                        <div style="font-size:11px; color:#64748b; margin-top:2px;" id="ius-stat-sub">Independent Units Roster</div>
+                    </div>
+                </div>
+
+                <!-- IUs Roster Table -->
+                <div class="table-container" style="overflow-x:auto;">
+                    <table class="data-table" id="ius-roster-table" style="width:100%; min-width:1150px;">
+                        <thead>
+                            <tr style="background:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                                <th style="width:200px;">Appointee Name<br><span style="font-size:10px; font-weight:normal; color:#64748b;">(Last Name, First Name, M.I.)</span></th>
+                                <th style="width:190px;">Position &amp; Plantilla Item</th>
+                                <th style="width:190px;">Place of Assignment (School/Office)</th>
+                                <th style="width:110px;">Effectivity Date</th>
+                                <th style="width:140px;">Payroll Status</th>
+                                <th style="width:120px;">Requirements</th>
+                                <th style="min-width:140px;">Remarks</th>
+                                <th style="width:160px; text-align:center;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ius-roster-body">
+                            <tr><td colspan="8" style="text-align:center; padding:40px; color:var(--text-muted);">Loading Independent Units (IUs) appointees...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: OFFICIAL REPORTS -->
+        <section class="tab-pane" id="tab-reports">
+            <div class="card screen-only">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>🖨️ Official C17 Report Generator</span>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn btn-primary" id="btn-print-official-report">
+                            🖨️ Print Document / Save to PDF (Legal Landscape)
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                        <div>
+                            <label class="form-label">Report Period Scope</label>
+                            <select id="report-scope" class="form-control" style="width:180px;">
+                                <option value="all">All Recorded Appointments</option>
+                                <option value="month">This Month</option>
+                                <option value="year">Calendar Year</option>
+                                <option value="custom">Custom Date Range</option>
+                            </select>
+                        </div>
+
+                        <div id="report-custom-date-group" style="display:none; gap:6px; align-items:center;">
+                            <div>
+                                <label class="form-label">From</label>
+                                <input type="date" id="report-date-from" class="form-control" style="width:130px;">
+                            </div>
+                            <div>
+                                <label class="form-label">To</label>
+                                <input type="date" id="report-date-to" class="form-control" style="width:130px;">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Filter by School/Office</label>
+                            <select id="report-filter-school" class="form-control" style="width:200px;">
+                                <option value="all">All Schools / Offices</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Filter by Nature</label>
+                            <select id="report-filter-nature" class="form-control nature-select-input" style="width:200px;">
+                                <option value="all">All Natures of Appointment</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Filter by Status</label>
+                            <select id="report-filter-status" class="form-control status-select-input" style="width:180px;">
+                                <option value="all">All Appointment Statuses</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Print Document Container (Formally Styled) -->
+            <div class="card" style="padding:24px; background:#fff;">
+                <div class="print-header">
+                    <div class="republic">Republic of the Philippines</div>
+                    <div class="agency" id="rep-agency-name">DEPARTMENT OF EDUCATION</div>
+                    <div class="division" id="rep-division-name">SCHOOLS DIVISION OFFICE</div>
+                    <div class="unit" id="rep-office-unit">Personnel Selection Board / HRMO Section</div>
+                    <div class="doc-title">C17 – REPORT ON APPOINTMENT ISSUED</div>
+                    <div class="doc-subtitle" id="rep-period-subtitle">For the Period: All Records</div>
+                    <div style="font-size:8.5pt; margin-top:3pt; color:#333;" id="rep-total-count">Total Appointments: 0</div>
+                </div>
+
+                <table class="print-table">
+                    <thead>
+                        <tr>
+                            <th style="width:3%;">Seq</th>
+                            <th style="width:11%;">Call-Up No.</th>
+                            <th style="width:16%;">Name of Proposed Appointee</th>
+                            <th style="width:12%;">Unique Item No.</th>
+                            <th style="width:14%;">Position</th>
+                            <th style="width:15%;">School / Office Assignment</th>
+                            <th style="width:11%;">Nature of Appointment</th>
+                            <th style="width:9%;">Status</th>
+                            <th style="width:7%;">Effectivity</th>
+                            <th style="width:6%;">Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-preview-tbody">
+                        <tr><td colspan="10" style="text-align:center; padding:30px;">Loading report preview...</td></tr>
+                    </tbody>
+                </table>
+
+                <!-- Signatories Block -->
+                <div class="print-signatories">
+                    <div class="sig-block">
+                        <div class="sig-role">Prepared by:</div>
+                        <div class="sig-name" id="rep-sig-prep-name">Personnel Staff</div>
+                        <div class="sig-title" id="rep-sig-prep-title">Administrative Assistant II</div>
+                    </div>
+
+                    <div class="sig-block">
+                        <div class="sig-role">Certified Correct:</div>
+                        <div class="sig-name" id="rep-sig-cert-name">HRMO Head</div>
+                        <div class="sig-title" id="rep-sig-cert-title">Administrative Officer V (HRMO)</div>
+                    </div>
+
+                    <div class="sig-block">
+                        <div class="sig-role">Approved / Noted:</div>
+                        <div class="sig-name" id="rep-sig-note-name">Schools Division Superintendent</div>
+                        <div class="sig-title" id="rep-sig-note-title">Schools Division Superintendent</div>
+                    </div>
+                </div>
+
+                <div class="print-footer-info">
+                    <div id="rep-timestamp">Generated: Central C17 System</div>
+                    <div>Page 1 of 1</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: AUDIT LOG -->
+        <section class="tab-pane" id="tab-audit">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>🔍 System Audit Log &amp; Data Trails</span>
+                    </div>
+                    <button class="btn btn-outline btn-sm" id="btn-refresh-audit">🔄 Refresh Logs</button>
+                </div>
+                <div class="card-body" style="padding:12px 16px;">
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px;">
+                        <div style="flex:1; min-width:260px;">
+                            <input type="text" id="audit-search" class="form-control" placeholder="Search by User, Record Affected, Details...">
+                        </div>
+                        <div style="width:180px;">
+                            <select id="audit-filter-action" class="form-control">
+                                <option value="all">All Actions</option>
+                                <option value="CREATE">CREATE</option>
+                                <option value="UPDATE">UPDATE</option>
+                                <option value="DELETE">DELETE</option>
+                                <option value="LOGIN">LOGIN</option>
+                                <option value="BACKUP_CREATE">BACKUP</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date &amp; Time</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Record Affected</th>
+                                    <th>Details</th>
+                                    <th style="text-align:right;">Snapshot Diff</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-table-body">
+                                <tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">Loading audit logs...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: USER MANAGEMENT -->
+        <section class="tab-pane" id="tab-users">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>👥 User Accounts &amp; Access Roles</span>
+                    </div>
+                    <button class="btn btn-primary btn-sm" id="btn-add-user">+ Create New User</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Full Name / Designation</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Created At</th>
+                                    <th style="text-align:right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">Loading users...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: SETTINGS & LAN -->
+        <section class="tab-pane" id="tab-settings">
+            <!-- Local Network / Server Configuration -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>🌐 Local Network (LAN) Configuration</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="form-row" style="margin-bottom:12px;">
+                        <div style="flex:2;">
+                            <label class="form-label">Central C17 Server Address (Host IP &amp; Port)</label>
+                            <input type="text" id="settings-server-url" class="form-control" placeholder="http://192.168.1.xxx:7170">
+                            <div class="form-hint">
+                                On Computer 1 (Server/Host), use <code>http://localhost:7170</code>.<br>
+                                On Computer 2 &amp; 3 (Client PCs), specify Computer 1's LAN IP address (e.g., <code>http://10.5.56.19:7170</code>).
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:flex-end; gap:8px;">
+                            <button class="btn btn-outline" id="btn-test-server">🔍 Test Connection</button>
+                            <button class="btn btn-primary" id="btn-save-server-url">Save Server Address</button>
+                        </div>
+                    </div>
+
+                    <div id="server-test-result" style="display:none; padding:10px; border-radius:4px; background:#f8fafc; border:1px solid #e2e8f0; margin-top:8px;"></div>
+
+                    <div style="background:#f1f5f9; padding:12px; border-radius:6px; font-size:11px; color:#334155; margin-top:14px;">
+                        <strong>LAN Setup Guide for DepEd/HRMO Office:</strong>
+                        <ul style="margin-left:18px; margin-top:4px; line-height:1.6;">
+                            <li><strong>Computer 1 (Server):</strong> Run <code>Start-Host-Server.bat</code> or <code>C17.exe --host</code>. Note down the LAN IP displayed (e.g. <code>10.5.56.19:7170</code>).</li>
+                            <li><strong>Computer 2 &amp; 3 (Staff Workstations):</strong> Run <code>C17.exe --client</code> and enter Computer 1's LAN IP in this Settings tab.</li>
+                            <li>All connected computers encode and query the exact same central database in real time.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reference Lists Maintenance (Admin only) -->
+            <div class="card admin-only-settings">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>📚 Reference Dropdown Lists Management</span>
+                    </div>
+                    <button class="btn btn-primary btn-sm" id="btn-save-references">Save Reference Lists</button>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label">Schools / Offices Directory (one per line)</label>
+                            <textarea id="settings-schools-list" class="form-control" style="height:140px; font-size:12px;"></textarea>
+                        </div>
+                        <div>
+                            <label class="form-label">Positions Directory (one per line)</label>
+                            <textarea id="settings-positions-list" class="form-control" style="height:140px; font-size:12px;"></textarea>
+                        </div>
+                        <div>
+                            <label class="form-label">Nature of Appointment List (one per line)</label>
+                            <textarea id="settings-natures-list" class="form-control" style="height:140px; font-size:12px;"></textarea>
+                        </div>
+                        <div>
+                            <label class="form-label">Appointment Statuses (one per line)</label>
+                            <textarea id="settings-statuses-list" class="form-control" style="height:140px; font-size:12px;"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Official Headings & Signatories (Admin only) -->
+            <div class="card admin-only-settings">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>🏛️ Official Office Headings &amp; Report Signatories</span>
+                    </div>
+                    <button class="btn btn-primary btn-sm" id="btn-save-settings">Save Headings &amp; Signatories</button>
+                </div>
+                <div class="card-body">
+                    <div class="form-row" style="margin-bottom:12px;">
+                        <div>
+                            <label class="form-label">Agency / Department Name</label>
+                            <input type="text" id="set-agency-name" class="form-control">
+                        </div>
+                        <div>
+                            <label class="form-label">Division Name</label>
+                            <input type="text" id="set-division-name" class="form-control">
+                        </div>
+                        <div>
+                            <label class="form-label">Office / Section Unit</label>
+                            <input type="text" id="set-office-unit" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label">Prepared By (Name &amp; Title)</label>
+                            <input type="text" id="set-prepared-by" class="form-control" placeholder="Full Name" style="margin-bottom:4px;">
+                            <input type="text" id="set-prepared-by-title" class="form-control" placeholder="Designation">
+                        </div>
+                        <div>
+                            <label class="form-label">Certified Correct (HRMO Head)</label>
+                            <input type="text" id="set-certified-correct" class="form-control" placeholder="Full Name" style="margin-bottom:4px;">
+                            <input type="text" id="set-certified-correct-title" class="form-control" placeholder="Designation">
+                        </div>
+                        <div>
+                            <label class="form-label">Approved / Noted (Superintendent)</label>
+                            <input type="text" id="set-noted-by" class="form-control" placeholder="Full Name" style="margin-bottom:4px;">
+                            <input type="text" id="set-noted-by-title" class="form-control" placeholder="Designation">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OneDrive & SharePoint Cloud Document Storage -->
+            <div class="card admin-only-settings">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>☁️ OneDrive &amp; SharePoint Document Storage</span>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn btn-outline btn-sm" id="btn-test-onedrive">Test Connection</button>
+                        <button class="btn btn-primary btn-sm" id="btn-save-onedrive-settings">Save Cloud Settings</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div style="font-size:12px; color:#475569; margin-bottom:14px; line-height:1.5;">
+                        Configure Microsoft OneDrive / SharePoint cloud document storage for C17 appointment records. Uploaded PDF files are organized automatically into <strong>{Year} / {Category} / {FileName}</strong> and securely linked to the C17 registry without bloating the local database.
+                    </div>
+
+                    <div id="onedrive-test-result" style="display:none; padding:10px 14px; border-radius:var(--radius); margin-bottom:14px; font-size:12px; background:#f8fafc; border:1px solid #e2e8f0;"></div>
+
+                    <div class="form-row" style="margin-bottom:12px;">
+                        <div style="max-width:300px;">
+                            <label class="form-label">Storage Integration Mode</label>
+                            <select id="set-onedrive-mode" class="form-control">
+                                <option value="LocalSync">OneDrive for Windows (Cloud Sync Folder)</option>
+                                <option value="GraphApi">Microsoft Graph API (Direct Azure AD / Cloud)</option>
+                            </select>
+                            <div class="form-hint">DepEd Recommended: OneDrive for Windows synced folder.</div>
+                        </div>
+                        <div>
+                            <label class="form-label">Base Cloud Folder Name</label>
+                            <input type="text" id="set-onedrive-base-folder" class="form-control" placeholder="C17 Documents">
+                            <div class="form-hint">Root folder in OneDrive/SharePoint (default: C17 Documents).</div>
+                        </div>
+                        <div style="max-width:180px;">
+                            <label class="form-label">Max PDF Size (MB)</label>
+                            <input type="number" id="set-onedrive-max-size" class="form-control" value="25" min="1" max="100">
+                            <div class="form-hint">Default limit: 25 MB per PDF.</div>
+                        </div>
+                    </div>
+
+                    <!-- Local Sync Mode Settings -->
+                    <div id="group-onedrive-sync">
+                        <div class="form-group" style="margin-bottom:12px;">
+                            <label class="form-label">Designated OneDrive / SharePoint Sync Folder Path</label>
+                            <input type="text" id="set-onedrive-path" class="form-control" placeholder="e.g. C:\Users\AOIV_HR\OneDrive - Department of Education\C17 Documents">
+                            <div class="form-hint">The local directory synced by the OneDrive Windows client to your Department of Education Microsoft 365 cloud.</div>
+                        </div>
+                        <div class="form-group" style="margin-bottom:12px;">
+                            <label class="form-label">SharePoint / OneDrive Web URL (Optional)</label>
+                            <input type="text" id="set-onedrive-sharepoint-url" class="form-control" placeholder="e.g. https://depedgovph.sharepoint.com/sites/DivisionOffice">
+                            <div class="form-hint">Base web URL for direct browser links to your office's SharePoint document library.</div>
+                        </div>
+                    </div>
+
+                    <!-- Graph API Mode Settings -->
+                    <div id="group-onedrive-graph" style="display:none; background:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:var(--radius); margin-bottom:12px;">
+                        <div style="font-weight:700; color:var(--primary); font-size:12px; margin-bottom:8px;">Microsoft Entra ID (Azure AD) App Registration Credentials</div>
+                        <div class="form-row" style="margin-bottom:10px;">
+                            <div>
+                                <label class="form-label">Tenant ID (Directory ID)</label>
+                                <input type="text" id="set-onedrive-tenant-id" class="form-control" placeholder="e.g. 8f23abcd-....">
+                            </div>
+                            <div>
+                                <label class="form-label">Client ID (Application ID)</label>
+                                <input type="text" id="set-onedrive-client-id" class="form-control" placeholder="e.g. 3e45cdef-....">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label class="form-label">Client Secret (Stored Server-Side Only)</label>
+                                <input type="password" id="set-onedrive-client-secret" class="form-control" placeholder="Azure App Client Secret">
+                            </div>
+                            <div>
+                                <label class="form-label">Target SharePoint Drive ID (Optional)</label>
+                                <input type="text" id="set-onedrive-drive-id" class="form-control" placeholder="Leave blank to use root OneDrive">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backup & Restore (Admin only) -->
+            <div class="card admin-only-settings">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>💾 Central Database Backup &amp; Disaster Recovery</span>
+                    </div>
+                    <button class="btn btn-gold btn-sm" id="btn-create-backup">Create Database Backup Now</button>
+                </div>
+                <div class="card-body">
+                    <div style="font-size:12px; margin-bottom:12px;">
+                        Latest backup created on: <strong id="settings-last-backup">Checking...</strong>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Backup Filename</th>
+                                    <th>Date Created</th>
+                                    <th>File Size</th>
+                                    <th style="text-align:right;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="backups-table-body">
+                                <tr><td colspan="4" style="text-align:center; padding:15px; color:var(--text-muted);">Loading backups list...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL 1: ADD / EDIT / DUPLICATE RECORD -->
+    <div class="modal-overlay" id="modal-record-form">
+        <div class="modal-dialog modal-lg" id="record-form">
+            <div class="modal-header">
+                <div class="modal-title" id="record-modal-title">+ New C17 Appointment Record</div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert-box alert-danger" id="form-error-box" style="display:none;"></div>
+                <input type="hidden" id="form-record-id">
+
+                <!-- Section 1: Appointment Identification -->
+                <div class="form-section-title">
+                    <span>1. Appointment Identification</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Call-Up Number <span class="required">*</span></label>
+                        <input type="text" id="form-call-up" class="form-control" placeholder="e.g. CU-2026-001 or 2026-001">
+                        <div class="form-hint">Supports formats such as 2026-001, CU-001, etc.</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Name of Proposed Appointee <span class="required">*</span></label>
+                        <input type="text" id="form-appointee-name" class="form-control" placeholder="e.g. Juan Dela Cruz">
+                        <div class="form-hint">Proper name format: First Middle Last</div>
+                    </div>
+                    <div class="form-group" style="max-width:140px;">
+                        <label class="form-label">Sex at Birth <span class="required">*</span></label>
+                        <select id="form-sex" class="form-control">
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                        </select>
+                        <div class="form-hint">Civil registry</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Unique Item Number <span class="required">*</span></label>
+                        <input type="text" id="form-item-number" class="form-control" placeholder="e.g. ITEM-0001 or OSEC-DECSB-TCH1-0001-2026">
+                        <div class="form-hint">Preserves letters, hyphens, and digits</div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Office & Position Details -->
+                <div class="form-section-title">
+                    <span>2. Assignment &amp; Position Details</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">School / Office Assignment <span class="required">*</span></label>
+                        <input type="text" id="form-school" class="form-control" list="school-datalist" placeholder="Select or type school/office name">
+                        <div class="form-hint">Select from maintained directory or type new</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Position <span class="required">*</span></label>
+                        <input type="text" id="form-position" class="form-control" list="position-datalist" placeholder="Select or type position">
+                        <div class="form-hint">e.g. Teacher I, Teacher II, Admin Assistant</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Position Category <span class="required">*</span></label>
+                        <select id="form-category" class="form-control">
+                            <option value="Teaching">Teaching</option>
+                            <option value="Related-Teaching">Related-Teaching</option>
+                            <option value="Non-Teaching">Non-Teaching</option>
+                        </select>
+                        <div class="form-hint">Auto-derived or override</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nature of Appointment <span class="required">*</span></label>
+                        <select id="form-nature" class="form-control nature-select-input"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Appointment Status <span class="required">*</span></label>
+                        <select id="form-status" class="form-control status-select-input"></select>
+                    </div>
+                </div>
+
+                <!-- Section 3: Effectivity & Notes -->
+                <div class="form-section-title">
+                    <span>3. Effectivity &amp; Remarks</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="max-width:240px;">
+                        <label class="form-label">Effectivity Date <span class="required">*</span></label>
+                        <input type="date" id="form-effectivity" class="form-control">
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label class="form-label">Remarks</label>
+                        <textarea id="form-remarks" class="form-control" placeholder="Enter any appointment notes, ranking references, ERF approval numbers, or special conditions..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal-close>Cancel</button>
+                <button class="btn btn-gold" id="btn-save-new" onclick="RecordFormModule.submitForm(true)">Save &amp; New</button>
+                <button class="btn btn-primary" id="btn-save-record" onclick="RecordFormModule.submitForm(false)">Save Record</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: VIEW RECORD DETAILS -->
+    <div class="modal-overlay" id="modal-view-record">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-title">C17 Appointment Record Details</div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="view-modal-content">
+                <!-- Content dynamically populated by RecordsModule.viewRecord -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal-close>Close</button>
+                <button class="btn btn-primary" id="btn-view-edit">✏️ Edit Record</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: EDIT STATUS (INTEGRATION & SALARY) -->
+    <div class="modal-overlay" id="modal-edit-status">
+        <div class="modal-dialog" style="max-width:540px;">
+            <div class="modal-header" style="background:#0369a1; color:#fff;">
+                <div class="modal-title" style="color:#fff;" id="edit-status-modal-title">✏️ Edit Status: Integration &amp; Salary</div>
+                <button class="modal-close" style="color:#fff;" data-modal-close>&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-status-target-record-id">
+                <input type="hidden" id="rpsu-target-record-id">
+
+                <!-- Target Record Info Banner -->
+                <div id="edit-status-target-record-banner" style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; padding:10px 14px; border-radius:6px; margin-bottom:14px; font-size:12px; display:flex; flex-direction:column; gap:3px;">
+                    <div>Appointee: <strong id="edit-status-banner-name">Loading...</strong></div>
+                    <div>Call-Up No: <strong id="edit-status-banner-callup" style="color:var(--primary); font-family:monospace;"></strong> &bull; Position: <span id="edit-status-banner-position"></span></div>
+                    <div>Station: <span id="edit-status-banner-station" style="font-weight:600;"></span> &bull; Effectivity: <span id="edit-status-banner-effectivity" style="font-weight:600;"></span></div>
+                </div>
+
+                <!-- 1. Status of Integration -->
+                <div style="margin-bottom:14px;">
+                    <label for="edit-status-integration" class="form-label" style="font-weight:700;">Status of Integration <span style="color:var(--danger);">*</span></label>
+                    <select id="edit-status-integration" class="form-control" style="font-weight:700; font-size:13px;" onchange="RpsuModule.onIntegrationStatusChange()">
+                        <option value="Not yet submitted">Not yet submitted</option>
+                        <option value="SDO Level">SDO Level</option>
+                        <option value="Submitted to RPSU">Submitted to RPSU</option>
+                        <option value="Integrated in RPSU">Integrated in RPSU</option>
+                    </select>
+                </div>
+
+                <!-- Integration Month & Year (Required when Integrated in RPSU) -->
+                <div id="edit-status-integration-date-box" style="display:none; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:6px; padding:12px; margin-bottom:14px;">
+                    <div style="font-size:11px; font-weight:700; color:#15803d; text-transform:uppercase; margin-bottom:8px;">
+                        📅 RPSU Integration Period <span style="color:var(--danger);">*</span>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label for="edit-status-month" class="form-label" style="font-weight:700;">Month Integrated in RPSU <span style="color:var(--danger);">*</span></label>
+                            <select id="edit-status-month" class="form-control" style="font-weight:600;">
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="edit-status-year" class="form-label" style="font-weight:700;">Year Integrated in RPSU <span style="color:var(--danger);">*</span></label>
+                            <select id="edit-status-year" class="form-control" style="font-weight:600;">
+                                <!-- dynamically populated -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Status of Salary -->
+                <div style="margin-bottom:14px;">
+                    <label for="edit-status-salary" class="form-label" style="font-weight:700;">Status of Salary <span style="color:var(--danger);">*</span></label>
+                    <select id="edit-status-salary" class="form-control" style="font-weight:700; font-size:13px;">
+                        <option value="Not yet submitted">Not yet submitted</option>
+                        <option value="Payroll Submitted to SDO">Payroll Submitted to SDO</option>
+                        <option value="Payroll for Signature">Payroll for Signature</option>
+                        <option value="Salary Released">Salary Released</option>
+                    </select>
+                </div>
+
+                <!-- 3. Remarks -->
+                <div style="margin-bottom:14px;">
+                    <label for="edit-status-remarks" class="form-label" style="font-weight:700;">Remarks / Tracking Notes</label>
+                    <input type="text" id="edit-status-remarks" class="form-control" placeholder="e.g. Complete documents forwarded to RPSU">
+                </div>
+
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 14px; font-size:12px; color:#475569; line-height:1.5;">
+                    ℹ️ <strong>Workflow Notice:</strong> Tagging this appointee as <em>Integrated in RPSU</em> automatically transfers them from the <strong>For Payroll</strong> tab to the <strong>RPSU Integration</strong> tab. If changed back to <em>Not yet submitted</em>, <em>SDO Level</em>, or <em>Submitted to RPSU</em>, the appointee will automatically return to <strong>For Payroll</strong>.
+                </div>
+            </div>
+            <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center;">
+                <button type="button" class="btn btn-outline" data-modal-close onclick="App.closeModal('modal-edit-status')">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btn-save-edit-status" style="font-weight:700;" onclick="RpsuModule.saveStatus()">
+                    💾 Save Status
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CONFIRM COMMIT TO INDEPENDENT UNITS (IUS) -->
+    <div class="modal-overlay" id="modal-confirm-ius">
+        <div class="modal-dialog" style="max-width:500px;">
+            <div class="modal-header">
+                <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+                    <span>🏫 Commit to Independent Units Payroll?</span>
+                </div>
+                <button class="modal-close" onclick="App.closeModal('modal-confirm-ius')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="font-size:13px; color:#1e293b; margin-bottom:12px; line-height:1.5;">
+                    This appointee will be removed from the regular <strong>For Payroll</strong> roster and will instead be monitored under <strong>For IUs Payroll</strong>.
+                </div>
+                <div id="confirm-ius-appointee-info" style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:6px; padding:12px; margin-bottom:12px;">
+                    <!-- Populated dynamically by openConfirmIUsModal -->
+                </div>
+                <div style="font-size:12px; color:#64748b; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:8px 12px;">
+                    ℹ️ The appointee's official C17 appointment record, documents, and historical data are fully preserved.
+                </div>
+            </div>
+            <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center;">
+                <button type="button" class="btn btn-outline" onclick="App.closeModal('modal-confirm-ius')">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btn-confirm-commit-ius" style="background:#0284c7; border-color:#0369a1; font-weight:700;">
+                    Confirm Commit to IUs
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: UPLOAD PDF DOCUMENT TO ONEDRIVE / SHAREPOINT -->
+    <div class="modal-overlay" id="modal-upload-document">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-title">📎 Upload PDF Document to OneDrive / SharePoint</div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert-box alert-danger" id="doc-upload-error-box" style="display:none;"></div>
+
+                <!-- Target Record Info Banner -->
+                <div id="doc-upload-target-record" style="background:#f1f5f9; border:1px solid #cbd5e1; border-left:4px solid var(--primary); padding:10px 14px; border-radius:var(--radius); margin-bottom:14px; font-size:12px; display:flex; flex-direction:column; gap:2px;">
+                    <div>Target Appointment Record</div>
+                </div>
+
+                <!-- Document Category Selection -->
+                <div class="form-group" style="margin-bottom:14px;">
+                    <label class="form-label">Document Category / Type <span class="required">*</span></label>
+                    <select id="doc-category-select" class="form-control">
+                        <option value="Appointment Letter">Appointment Letter (CS Form No. 33 / DepEd Order)</option>
+                        <option value="Oath of Office">Oath of Office</option>
+                        <option value="Supporting Document">Supporting Document (PRC ID, Transcript, CS Form 212)</option>
+                        <option value="NOSA / Step Increment">Notice of Salary Adjustment (NOSA) / Step Increment</option>
+                        <option value="Position Description Form">Position Description Form (PDF / CSC)</option>
+                        <option value="Other Personnel Document">Other Personnel Document</option>
+                    </select>
+                    <div class="form-hint">Used to organize documents into dedicated OneDrive/SharePoint subfolders.</div>
+                </div>
+
+                <!-- PDF File Upload Zone -->
+                <div class="form-group" style="margin-bottom:14px;">
+                    <label class="form-label">PDF File <span class="required">*</span></label>
+                    <div class="doc-drop-zone" id="doc-drop-zone" onclick="document.getElementById('doc-file-input').click()">
+                        <div style="font-size:36px; line-height:1; margin-bottom:8px;">📄</div>
+                        <div style="font-weight:700; color:var(--primary); font-size:13px; margin-bottom:4px;">
+                            Click to select a PDF or drag and drop here
+                        </div>
+                        <div style="font-size:11px; color:#64748b;">
+                            Accepts PDF documents only (*.pdf) &bull; Maximum file size: 25 MB
+                        </div>
+                        <input type="file" id="doc-file-input" accept=".pdf,application/pdf" style="display:none;">
+                    </div>
+
+                    <!-- Selected file info preview -->
+                    <div class="doc-file-info" id="doc-selected-file-info" style="display:none;">
+                        <span style="font-size:24px;">📄</span>
+                        <div style="flex:1; min-width:0;">
+                            <div style="font-weight:700; font-size:13px; color:#065f46; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="doc-file-name-preview">document.pdf</div>
+                            <div style="font-size:11px; color:#047857;" id="doc-file-size-preview">0 KB</div>
+                        </div>
+                        <span style="color:#059669; font-weight:700; font-size:12px;">✓ Ready to Upload</span>
+                    </div>
+                </div>
+
+                <!-- Document Remarks / Notes -->
+                <div class="form-group" style="margin-bottom:14px;">
+                    <label class="form-label">Document Notes / Remarks (Optional)</label>
+                    <input type="text" id="doc-upload-remarks" class="form-control" placeholder="e.g. Original signed copy attested by CSC">
+                </div>
+
+                <!-- Upload Progress Indicator -->
+                <div id="doc-upload-progress" style="display:none; margin-bottom:14px;">
+                    <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--primary); font-weight:600; margin-bottom:6px;">
+                        <span style="animation:spin 1s linear infinite; display:inline-block;">⏳</span>
+                        <span id="doc-progress-text">Uploading to OneDrive / SharePoint...</span>
+                    </div>
+                    <div style="width:100%; height:6px; background:#e2e8f0; border-radius:3px; overflow:hidden;">
+                        <div style="width:100%; height:100%; background:var(--primary); animation:pulse 1.5s infinite;"></div>
+                    </div>
+                </div>
+
+                <div style="font-size:11px; color:#64748b; background:#f8fafc; padding:8px 12px; border-radius:var(--radius); border:1px solid #e2e8f0;">
+                    ☁️ <strong>OneDrive / SharePoint Cloud Storage</strong>: Document is stored directly in your office OneDrive cloud folder hierarchy and will not be embedded in the local database.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal-close>Cancel</button>
+                <button class="btn btn-primary" id="btn-submit-upload-doc" disabled>
+                    <span>☁️ Upload to OneDrive</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: VIEW ATTACHED DOCUMENTS LIST -->
+    <div class="modal-overlay" id="modal-record-documents">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <div class="modal-title" id="record-docs-modal-title">📁 Attached Personnel Documents</div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="record-docs-list-container">
+                <!-- Dynamically populated by DocumentModule.openDocumentsModal -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal-close>Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: DUPLICATE RECORD DETECTED WARNING -->
+    <div class="modal-overlay" id="modal-duplicate-warning">
+        <div class="modal-dialog">
+            <div class="modal-header" style="background:#b45309;">
+                <div class="modal-title">⚠️ Possible Duplicate Record Detected</div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert-box alert-warning">
+                    <div>
+                        <strong>Attention:</strong> One or more existing records in the central C17 registry match the information you entered.
+                        Please review the potential duplicate below before continuing.
+                    </div>
+                </div>
+
+                <div id="duplicate-matches-list">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal-close>Cancel / Go Back</button>
+                <button class="btn btn-outline" id="btn-duplicate-review">Review Existing Record</button>
+                <button class="btn btn-gold" id="btn-duplicate-proceed">Proceed Anyway (Authorized Exception)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: CONCURRENCY CONFLICT DETECTED -->
+    <div class="modal-overlay" id="modal-conflict-warning">
+        <div class="modal-dialog">
+            <div class="modal-header" style="background:var(--danger);">
+                <div class="modal-title">⚠️ Concurrency Conflict Detected</div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert-box alert-danger">
+                    <div id="conflict-error-message">
+                        This record was modified by another user while you were editing.
+                    </div>
+                </div>
+                <div style="font-size:12px; color:var(--text-muted); line-height:1.6;">
+                    To protect data integrity in a multi-user environment, silent overwriting is prohibited.
+                    Please click <strong>Reload Latest Record</strong> to view the newly saved changes.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal-close>Cancel</button>
+                <button class="btn btn-primary" id="btn-conflict-reload">Reload Latest Record</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: AUDIT LOG DIFF VIEWER -->
+    <div class="modal-overlay" id="modal-audit-diff">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <div class="modal-title">Audit Trail Snapshot Comparison</div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="audit-diff-content"></div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal-close>Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 6: USER MANAGEMENT FORM -->
+    <div class="modal-overlay" id="modal-user-form">
+        <div class="modal-dialog" style="max-width:480px;">
+            <div class="modal-header">
+                <div class="modal-title" id="user-modal-title">+ Create New User</div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert-box alert-danger" id="user-error-box" style="display:none;"></div>
+
+                <div class="form-group">
+                    <label class="form-label">Username <span class="required">*</span></label>
+                    <input type="text" id="form-user-username" class="form-control" placeholder="e.g. maria.santos">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Full Name / Designation <span class="required">*</span></label>
+                    <input type="text" id="form-user-fullname" class="form-control" placeholder="e.g. Maria Santos (Administrative Assistant)">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">User Role <span class="required">*</span></label>
+                    <select id="form-user-role" class="form-control">
+                        <option value="Encoder">Encoder / HRMO User (Add, Edit, View, Print)</option>
+                        <option value="Administrator">Administrator (Full CRUD, Deletion, Backups, Users)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="form-user-password" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; font-size:12px;">
+                        <input type="checkbox" id="form-user-active" checked>
+                        <span>Account is Active</span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal-close>Cancel</button>
+                <button class="btn btn-primary" id="btn-save-user">Save User Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINT SLIP CONTAINER (Hidden in screen mode, visible in print slip mode) -->
+    <div class="print-only" id="print-slip-container"></div>
+
+    <!-- Datalists for Autocomplete -->
+    <datalist id="school-datalist"></datalist>
+    <datalist id="position-datalist"></datalist>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Authentication Overlay Screen -->
+    <div class="login-container" id="login-overlay">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-seal">C17</div>
+                <div class="login-title">REPORT ON APPOINTMENT ISSUED</div>
+                <div class="login-subtitle">Personnel / HRMO Office Registry System</div>
+            </div>
+            <div class="login-body">
+                <div class="alert-box alert-danger" id="login-error" style="display:none;"></div>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" id="login-username" class="form-control" placeholder="Enter username" required autofocus>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="btn-login-submit" style="width:100%; padding:9px; font-size:13px; margin-top:8px;">
+                        Sign In to C17
+                    </button>
+                </form>
+
+                <div class="login-hints">
+                    <div><strong>Default System Accounts (Pre-configured):</strong></div>
+                    <div style="margin-top:4px; display:flex; justify-content:space-between; align-items:center;">
+                        <span>Admin: <code>admin</code> / <code>Admin@123</code></span>
+                        <button type="button" class="btn btn-outline btn-sm demo-login-fill" data-user="admin" data-pass="Admin@123">Fill Admin</button>
+                    </div>
+                    <div style="margin-top:4px; display:flex; justify-content:space-between; align-items:center;">
+                        <span>Encoder: <code>encoder</code> / <code>Encoder@123</code></span>
+                        <button type="button" class="btn btn-outline btn-sm demo-login-fill" data-user="encoder" data-pass="Encoder@123">Fill Encoder</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/records.js"></script>
+    <script src="js/payroll.js"></script>
+    <script src="js/rpsu.js"></script>
+    <script src="js/ius.js"></script>
+    <script src="js/record-form.js"></script>
+    <script src="js/documents.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/audit.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+/* C17 – REPORT ON APPOINTMENT ISSUED - Formal Government Print Stylesheet */
+
+@media screen {
+    .print-only {
+        display: none !important;
+    }
+}
+
+@media print {
+    @page {
+        size: legal landscape;
+        margin: 12mm 10mm 15mm 10mm;
+    }
+
+    /* Single Record Slip page layout override */
+    body.print-slip-mode @page {
+        size: A4 portrait;
+        margin: 15mm 15mm 15mm 15mm;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: "Times New Roman", Times, Georgia, serif !important;
+        font-size: 10pt !important;
+        line-height: 1.3 !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* Hide Screen UI */
+    .app-header,
+    .app-nav,
+    .card-header,
+    .btn,
+    .nav-tools,
+    .modal-overlay,
+    #toast-container,
+    .login-container,
+    .filter-panel,
+    .action-toolbar,
+    .screen-only {
+        display: none !important;
+    }
+
+    .app-body {
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .tab-pane {
+        display: block !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    /* Formal Government Document Header */
+    .print-header {
+        text-align: center;
+        margin-bottom: 16px;
+        border-bottom: 2px double #000000;
+        padding-bottom: 10px;
+    }
+
+    .print-header .republic {
+        font-size: 10pt;
+        letter-spacing: 0.5pt;
+        text-transform: uppercase;
+    }
+
+    .print-header .agency {
+        font-size: 13pt;
+        font-weight: bold;
+        letter-spacing: 1pt;
+        text-transform: uppercase;
+        margin: 2px 0;
+    }
+
+    .print-header .division {
+        font-size: 11pt;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    .print-header .unit {
+        font-size: 10pt;
+        font-style: italic;
+        margin-bottom: 8px;
+    }
+
+    .print-header .doc-title {
+        font-size: 14pt;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1.5pt;
+        margin-top: 6px;
+        text-decoration: underline;
+    }
+
+    .print-header .doc-subtitle {
+        font-size: 10pt;
+        margin-top: 4pt;
+    }
+
+    /* Print Data Table */
+    table.print-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin-top: 10px !important;
+        font-size: 8.5pt !important;
+        page-break-inside: auto;
+    }
+
+    table.print-table tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    table.print-table th {
+        background-color: #f2f2f2 !important;
+        color: #000000 !important;
+        border: 1pt solid #000000 !important;
+        padding: 5pt 4pt !important;
+        font-weight: bold !important;
+        text-align: center !important;
+        text-transform: uppercase !important;
+        font-size: 8pt !important;
+    }
+
+    table.print-table td {
+        border: 1pt solid #000000 !important;
+        padding: 4pt 4pt !important;
+        color: #000000 !important;
+        vertical-align: middle !important;
+    }
+
+    table.print-table td.col-center {
+        text-align: center !important;
+    }
+
+    /* Formal Signatories Section */
+    .print-signatories {
+        margin-top: 25pt;
+        page-break-inside: avoid;
+        display: flex !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+    }
+
+    .sig-block {
+        width: 30%;
+        text-align: center;
+        font-size: 9pt;
+    }
+
+    .sig-role {
+        margin-bottom: 35pt;
+        font-weight: normal;
+        text-align: left;
+    }
+
+    .sig-name {
+        font-weight: bold;
+        text-transform: uppercase;
+        border-bottom: 1pt solid #000000;
+        padding-bottom: 2pt;
+    }
+
+    .sig-title {
+        font-size: 8.5pt;
+        margin-top: 2pt;
+    }
+
+    /* Single Record Slip Layout */
+    .appointment-slip {
+        border: 2pt solid #000000;
+        padding: 20pt;
+        margin: 0 auto;
+        max-width: 700px;
+    }
+
+    .slip-row {
+        display: flex;
+        margin-bottom: 8pt;
+        font-size: 10pt;
+    }
+
+    .slip-label {
+        width: 220px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    .slip-value {
+        flex: 1;
+        border-bottom: 1pt dotted #555555;
+        padding-bottom: 2pt;
+    }
+
+    .print-footer-info {
+        margin-top: 15pt;
+        font-size: 7.5pt;
+        color: #555555;
+        display: flex;
+        justify-content: space-between;
+        border-top: 0.5pt solid #cccccc;
+        padding-top: 4pt;
+    }
+}
